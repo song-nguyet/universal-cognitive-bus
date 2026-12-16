@@ -1,5 +1,7 @@
 # `universal-cognitive-bus` (`v1.0.0`) — Culminating 13th Repository of the `@song-nguyet` Post-Language AI Ecosystem
 
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is empirical evidence for **C15** — one training run, 16 unseen tasks.
+
 🌐 **Live 3D Cognitive Bus Studio (LLVM `wasm32` SIMD128):** **[https://song-nguyet.github.io/universal-cognitive-bus/](https://song-nguyet.github.io/universal-cognitive-bus/)**
 
 🧠 **Trained `K=3` Multi-Slot 3-LLM Checkpoint (`10.22 MB`):** **[`multi_slot_3llm_cognitive_bus_v6.safetensors`](https://github.com/song-nguyet/universal-cognitive-bus/releases/download/v1.0.0/multi_slot_3llm_cognitive_bus_v6.safetensors)**
