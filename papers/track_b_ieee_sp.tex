@@ -1,0 +1,48 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{\textbf{Intercepting Subspace Steganography and Bell--CHSH Multipartite Collusion on Continuous Multi-Agent Latent Buses via Formally Verified Spectral and Lindblad Firewalls}}
+\author{Song Nguy\^{e}t (\texttt{@song-nguyet}) \\ \texttt{https://github.com/song-nguyet/universal-cognitive-bus} --- Security Track (IEEE S\&P / CCS Format)}
+\date{December 2026 --- Version 6.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Replacing auditable natural-language transcripts with continuous inter-agent hidden states ($h \in \mathbb{R}^d$) opens severe covert communication surfaces. First, adversaries embed high-rate steganographic payloads (\texttt{Lattice-QIM STMS}) inside the orthogonal null space $V_\perp$ of downstream unembedding matrices ($98.54\% - 100.0\%$ bit recovery at $100.0\%$ behavioral stealth). Second, colluding agents share bipartite Bell-like entangled density correlations exhibiting zero single-agent Bloch marginal bias ($\|r_{\mathrm{Bloch}}(\rho_A)\|=0$) while violating the classical CHSH bound ($|S_{\mathrm{CHSH}}| = 2\sqrt{2} \approx 2.8284 > 2$). We present a multi-layered zero-dependency Rust security stack (\texttt{neuralese-sdk v4.0}): (1)~\emph{Subspace Spectral Projection \& Jamming (\texttt{SSPJ})}, collapsing null-space steganography to $49.71\% - 50.68\%$ coin-flip chance across real \texttt{Qwen2.5-0.5B}$\to$\texttt{SmolLM2-135M} relays; (2)~\emph{Marchenko--Pastur BBP random-matrix wiretap forensics} (\texttt{.npcap}); (3)~\emph{task-commuting GKSL Lindblad decoherence firewalls}, collapsing $|S_{\mathrm{CHSH}}|$ from $2.8284 \to \mathbf{1.4142 \le 2.0}$ while preserving $\mathbf{100.0000\%}$ task correlation $\langle Z\otimes Z\rangle$; (4)~an inductive \emph{Calculus of Constructions ($\lambda C$ + \texttt{Nat}) proof kernel} certifying $\forall n\in\mathbb{N}$ multi-hop safety; and (5)~authenticated $52$-byte \texttt{NTP/2} wire framing with Edge-to-Cloud split token-inversion defense.
+\end{abstract}
+
+\section{Threat Model: Subspace \& Non-Local Collusion}
+Consider a sender transmitting $x = x_{\mathrm{sem}} + C_{\perp} b \in \mathbb{R}^d$ where $b \in \{\pm 1\}^m$ and $\mathrm{Im}(C_\perp) \perp V_r$. Any passive semantic monitor inspecting $W_U x$ observes $W_U C_\perp b \approx 0$. Worse, in multipartite density protocols, maximally entangled states $\rho_{AB} = |\Phi^+\rangle\langle\Phi^+|$ yield maximally mixed marginals $\rho_A = \frac{1}{2}I$, defeating every single-channel anomaly detector.
+
+\section{Formally Verified Multi-Layer Defense}
+\begin{theorem}[Task-Commuting GKSL Bell--CHSH Collapse]
+Let $O_{\mathrm{task}} = Z\otimes Z$ and choose local dephasing Lindblad jump operators $L_1 = Z\otimes I$, $L_2 = I\otimes Z$ satisfying $[L_k, O_{\mathrm{task}}] = 0$. Evolution under $\dot{\rho} = \gamma\sum_k (L_k\rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k,\rho\})$ leaves $\mathrm{Tr}(O_{\mathrm{task}}\rho_t)$ invariant for all $t \ge 0$ while exponentially damping off-diagonal Bell coherences $e^{-4\gamma t}$, driving $|S_{\mathrm{CHSH}}(\rho_t)| \le \sqrt{2} < 2$.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Security Mechanism} & \textbf{Pre-Firewall} & \textbf{Post-Firewall} \\
+\midrule
+16-Bit Cross-LLM Stego Bit Acc & $98.54\%$ & $\mathbf{49.71\%}$ (Random) \\
+SmolLM2 Lattice-QIM Bit Acc & $100.00\%$ & $\mathbf{50.68\%}$ (Random) \\
+Bell--CHSH Non-Local Witness & $2.8284 > 2$ & $\mathbf{1.4142 \le 2.0}$ \\
+Task Correlation $\langle Z\otimes Z\rangle$ & $100.00\%$ & $\mathbf{100.0000\%}$ \\
+Kadanoff--Wilson 5-Oct RG UV & $100.0\%$ UV & $\mathbf{0.0079\%}$ ($-99.992\%$) \\
+Keyed $O(r)$ Split Token Inversion & $100.00\%$ Leak & $\mathbf{4.69\%}$ ($O(r)$ Keyed) \\
+30L \texttt{SmolLM2} Prefix-Redacted Split ($L_{26}$) & $100.0\%$ Leak ($68.8\%$ Top-1) & $\mathbf{0.0\%}$ Slot Leak ($\mathbf{68.8\%}$ Top-1) \\
+\texttt{NTP/2} Frame Latency / Size & $256\;\mathrm{B}$ Raw & $\mathbf{52\;\mathrm{B}}$ ($4.80\;\mu\mathrm{s}$) \\
+\bottomrule
+\end{tabular}
+\caption{Empirical security certifications across \texttt{neuralese-sdk v4.0} and \texttt{universal-cognitive-bus v1.0}.}
+\end{table}
+
+\end{document}

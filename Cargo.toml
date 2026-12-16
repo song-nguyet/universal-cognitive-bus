@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "crates/ucb-core",
+    "crates/ucb-cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Song Nguyệt <https://github.com/song-nguyet>"]

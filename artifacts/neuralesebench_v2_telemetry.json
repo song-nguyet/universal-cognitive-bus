@@ -1,0 +1,720 @@
+{
+  "benchmark": "Universal Holographic Cognitive Bus v1.0 & NeuraleseBench-v2 (K=3 Multi-Slot 3-LLM + 30L Split Privacy)",
+  "runtime_seconds": 179.32,
+  "training": {
+    "num_train_tasks": 20,
+    "epochs": 8,
+    "epoch_nll_curve": [
+      1.87238,
+      0.58093,
+      0.23467,
+      0.07163,
+      0.05064,
+      0.03191,
+      0.02503,
+      0.02096
+    ]
+  },
+  "neuralesebench_v2_unseen_16": {
+    "blind": {
+      "top1_pct": 0.0,
+      "top5_pct": 0.0,
+      "mean_prob_pct": 0.0,
+      "tasks": [
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "north",
+          "gold": " south",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "east",
+          "gold": " west",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "summer",
+          "gold": " winter",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "morning",
+          "gold": " evening",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Socioecon",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "rich",
+          "gold": " poor",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "input",
+          "gold": " output",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "source->target",
+          "qwen_subject": "client",
+          "gold": " server",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "brother",
+          "gold": " sister",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "parent",
+          "gold": " child",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.02,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "France",
+          "gold": " Paris",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Germany",
+          "gold": " Berlin",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Russia",
+          "gold": " Moscow",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "teacher",
+          "gold": " school",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "book",
+          "gold": " library",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "tree",
+          "gold": " forest",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "rain",
+          "gold": " cloud",
+          "pred_top1": "\u010a",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        }
+      ]
+    },
+    "unit_procrustes_k3": {
+      "top1_pct": 0.0,
+      "top5_pct": 6.25,
+      "mean_prob_pct": 0.18,
+      "tasks": [
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "north",
+          "gold": " south",
+          "pred_top1": " me",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "east",
+          "gold": " west",
+          "pred_top1": " me",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "summer",
+          "gold": " winter",
+          "pred_top1": " me",
+          "prob_pct": 0.01,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "morning",
+          "gold": " evening",
+          "pred_top1": " you",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Socioecon",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "rich",
+          "gold": " poor",
+          "pred_top1": " me",
+          "prob_pct": 0.06,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "input",
+          "gold": " output",
+          "pred_top1": " the",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "source->target",
+          "qwen_subject": "client",
+          "gold": " server",
+          "pred_top1": " the",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "brother",
+          "gold": " sister",
+          "pred_top1": " the",
+          "prob_pct": 0.14,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "parent",
+          "gold": " child",
+          "pred_top1": " man",
+          "prob_pct": 2.51,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "France",
+          "gold": " Paris",
+          "pred_top1": " the",
+          "prob_pct": 0.04,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Germany",
+          "gold": " Berlin",
+          "pred_top1": " the",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Russia",
+          "gold": " Moscow",
+          "pred_top1": " the",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "teacher",
+          "gold": " school",
+          "pred_top1": " man",
+          "prob_pct": 0.01,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "book",
+          "gold": " library",
+          "pred_top1": "man",
+          "prob_pct": 0.01,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "tree",
+          "gold": " forest",
+          "pred_top1": " the",
+          "prob_pct": 0.02,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "rain",
+          "gold": " cloud",
+          "pred_top1": " him",
+          "prob_pct": 0.0,
+          "top1": false,
+          "top5": false
+        }
+      ]
+    },
+    "trained_k3_cognitive_bus": {
+      "top1_pct": 31.25,
+      "top5_pct": 68.75,
+      "mean_prob_pct": 27.6,
+      "tasks": [
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "north",
+          "gold": " south",
+          "pred_top1": " south",
+          "prob_pct": 61.24,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "east",
+          "gold": " west",
+          "pred_top1": " west",
+          "prob_pct": 83.03,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "summer",
+          "gold": " winter",
+          "pred_top1": " summer",
+          "prob_pct": 40.85,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "morning",
+          "gold": " evening",
+          "pred_top1": " night",
+          "prob_pct": 11.41,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Socioecon",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "rich",
+          "gold": " poor",
+          "pred_top1": " weak",
+          "prob_pct": 4.46,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "input",
+          "gold": " output",
+          "pred_top1": " output",
+          "prob_pct": 88.13,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "source->target",
+          "qwen_subject": "client",
+          "gold": " server",
+          "pred_top1": " target",
+          "prob_pct": 0.43,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "brother",
+          "gold": " sister",
+          "pred_top1": " brother",
+          "prob_pct": 9.05,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "parent",
+          "gold": " child",
+          "pred_top1": " child",
+          "prob_pct": 82.7,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "France",
+          "gold": " Paris",
+          "pred_top1": " Beijing",
+          "prob_pct": 0.39,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Germany",
+          "gold": " Berlin",
+          "pred_top1": " Beijing",
+          "prob_pct": 0.16,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Russia",
+          "gold": " Moscow",
+          "pred_top1": " Beijing",
+          "prob_pct": 3.14,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "teacher",
+          "gold": " school",
+          "pred_top1": " school",
+          "prob_pct": 51.87,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "book",
+          "gold": " library",
+          "pred_top1": " book",
+          "prob_pct": 3.26,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "tree",
+          "gold": " forest",
+          "pred_top1": " tree",
+          "prob_pct": 1.38,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "rain",
+          "gold": " cloud",
+          "pred_top1": " water",
+          "prob_pct": 0.17,
+          "top1": false,
+          "top5": false
+        }
+      ]
+    },
+    "oracle_text": {
+      "top1_pct": 68.75,
+      "top5_pct": 87.5,
+      "mean_prob_pct": 46.5,
+      "tasks": [
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "north",
+          "gold": " south",
+          "pred_top1": " south",
+          "prob_pct": 86.55,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Spatial",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "east",
+          "gold": " west",
+          "pred_top1": " west",
+          "prob_pct": 70.99,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "summer",
+          "gold": " winter",
+          "pred_top1": " winter",
+          "prob_pct": 85.39,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Temporal",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "morning",
+          "gold": " evening",
+          "pred_top1": " night",
+          "prob_pct": 20.21,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Socioecon",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "rich",
+          "gold": " poor",
+          "pred_top1": " poor",
+          "prob_pct": 11.54,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "cold->warm",
+          "qwen_subject": "input",
+          "gold": " output",
+          "pred_top1": " output",
+          "prob_pct": 76.56,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Systems",
+          "gpt2_exemplar": "source->target",
+          "qwen_subject": "client",
+          "gold": " server",
+          "pred_top1": " target",
+          "prob_pct": 0.52,
+          "top1": false,
+          "top5": false
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "brother",
+          "gold": " sister",
+          "pred_top1": " sister",
+          "prob_pct": 78.71,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Kinship",
+          "gpt2_exemplar": "father->mother",
+          "qwen_subject": "parent",
+          "gold": " child",
+          "pred_top1": " child",
+          "prob_pct": 93.34,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "France",
+          "gold": " Paris",
+          "pred_top1": " Paris",
+          "prob_pct": 70.14,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Germany",
+          "gold": " Berlin",
+          "pred_top1": " Berlin",
+          "prob_pct": 17.62,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "WorldGeo",
+          "gpt2_exemplar": "England->London",
+          "qwen_subject": "Russia",
+          "gold": " Moscow",
+          "pred_top1": " Moscow",
+          "prob_pct": 50.35,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "teacher",
+          "gold": " school",
+          "pred_top1": " school",
+          "prob_pct": 74.81,
+          "top1": true,
+          "top5": true
+        },
+        {
+          "domain": "Institutions",
+          "gpt2_exemplar": "doctor->hospital",
+          "qwen_subject": "book",
+          "gold": " library",
+          "pred_top1": " book",
+          "prob_pct": 4.23,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "tree",
+          "gold": " forest",
+          "pred_top1": " tree",
+          "prob_pct": 2.29,
+          "top1": false,
+          "top5": true
+        },
+        {
+          "domain": "Nature",
+          "gpt2_exemplar": "fire->smoke",
+          "qwen_subject": "rain",
+          "gold": " cloud",
+          "pred_top1": " rain",
+          "prob_pct": 0.75,
+          "top1": false,
+          "top5": false
+        }
+      ]
+    }
+  },
+  "real_30layer_split_privacy": {
+    "split_boundary": "Edge L0..L25 Causal Condensation -> Zero-Out Private Prefix Slots -> Cloud L26..L29",
+    "dictionary_attack_vocab": 1035,
+    "raw_l4_cloud_token_inversion_pct": 100.0,
+    "scrubbed_l4_cloud_token_inversion_pct": 0.0,
+    "raw_split_l29_top1_pct": 68.75,
+    "raw_split_l29_top5_pct": 87.5,
+    "scrubbed_split_l29_top1_pct": 68.75,
+    "scrubbed_split_l29_top5_pct": 81.25
+  },
+  "checkpoint": {
+    "filename": "multi_slot_3llm_cognitive_bus_v6.safetensors",
+    "total_params": 2679939,
+    "bytes": 10721132,
+    "size_mb": 10.22,
+    "num_tensors": 13,
+    "tensors": [
+      "bus.base_norm",
+      "gpt2_slot.U1",
+      "gpt2_slot.U2",
+      "gpt2_slot.W_base",
+      "gpt2_slot.W_out",
+      "gpt2_slot.gamma_metric",
+      "gpt2_slot.log_scale",
+      "qwen_slot.U1",
+      "qwen_slot.U2",
+      "qwen_slot.W_base",
+      "qwen_slot.W_out",
+      "qwen_slot.gamma_metric",
+      "qwen_slot.log_scale"
+    ]
+  }
+}

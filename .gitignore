@@ -1,0 +1,4 @@
+/target/
+*.pdf
+*.safetensors
+python/__pycache__/

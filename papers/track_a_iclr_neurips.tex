@@ -1,0 +1,56 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title{\textbf{Thermodynamic Latent-CoT and Multi-Slot Cross-Family Continuous Cognitive Buses: Resolving Off-Manifold Drift via Wasserstein-2 Flows and 30-Layer Transformer Backpropagation}}
+\author{Song Nguy\^{e}t (\texttt{@song-nguyet}) \\ \texttt{https://github.com/song-nguyet/universal-cognitive-bus} --- ML Track (ICLR / NeurIPS Format)}
+\date{December 2026 --- Version 6.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autoregressive natural-language Chain-of-Thought imposes a discrete quantization bottleneck between reasoning steps, while zero-shot continuous latent feedback (\texttt{COCONUT}) suffers severe off-manifold drift and myopic trapping in local free-energy minima. We unify two complementary resolutions verified on real pretrained language models (\texttt{Qwen2.5-0.5B}, \texttt{GPT-2}, and 30-layer \texttt{SmolLM2-135M}): (1)~\emph{Jordan--Kinderlehrer--Otto (JKO) Wasserstein-2 Fokker--Planck particle flows}, which achieve $92.48\%$ (1D) and $89.32\%$ (2D ADI) Kramers barrier tunneling versus $0\%$ for trapped greedy trajectories and elevate 30-layer \texttt{SmolLM2-135M} target probability mass from $42.25\%$ (\texttt{COCONUT}) to $60.60\%$; and (2)~\emph{exact end-to-end 30-layer analytical Transformer backpropagation} ($L_{29}\to L_0$), training lightweight \texttt{.safetensors} manifold adapters that lift intra-model unseen Top-1 accuracy from $50.0\%\to\mathbf{75.0\%}$ ($+25.0\%$), enable $1$-slot cross-family \texttt{Qwen2.5}$\to$\texttt{SmolLM2} zero-text deduction ($8.33\%\to\mathbf{75.0\%}$ Top-5), and power a $K=3$ multi-slot 3-LLM Universal Cognitive Bus (\texttt{GPT-2} $+$ \texttt{Qwen2.5} $\to$ 30-layer \texttt{SmolLM2}) achieving $\mathbf{31.25\%}$ Top-1 / $\mathbf{68.75\%}$ Top-5 across $16$ strictly unseen tasks in $6$ domains with zero domain or subject text on the wire.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+Let $\Phi_{L_{29}\circ\dots\circ L_0}: \mathbb{R}^{S\times d} \to \mathbb{R}^d$ denote a $30$-layer Grouped-Query RoPE SwiGLU Transformer with tied unembedding $W_U \in \mathbb{R}^{|V|\times d}$. Directly feeding normalized final hidden states $h_{L_{29}}$ back into Layer~0 (\texttt{COCONUT}) violates the anisotropic radial covariance of native Layer-0 token embeddings $E_0$, causing progressive attention head decoherence.
+
+\section{JKO Wasserstein-2 Flows \& 30-Layer Adjoint Adapters}
+\begin{theorem}[Maas--JKO Second-Law Dissipation]
+Under detailed-balance Markov rates $Q_{ij} = \frac{1}{\beta h^2}\exp(-\frac{\beta}{2}(V_j - V_i))$, every implicit JKO step $\rho_{k+1} = \arg\min_\rho \{\mathcal{F}[\rho] + \frac{1}{2\tau}W_2^2(\rho,\rho_k)\}$ strictly decreases Helmholtz free energy $\mathcal{F}[\rho] = \langle V,\rho\rangle + \beta^{-1}\langle \rho,\ln\rho\rangle$ and converges exponentially to the global Gibbs measure $\pi_\beta \propto e^{-\beta V}$.
+\end{theorem}
+
+To bridge heterogeneous model families (\texttt{Qwen2.5} $896$-D, \texttt{GPT-2} $768$-D, \texttt{SmolLM2} $576$-D), we combine Symmetric Contrastive InfoNCE Residual Gated-SiLU bridges ($99.75\%$ unseen 2-hop lexical Top-1) with diagonal Riemannian Layer-0 metric adapters $c_0 = (\hat{y}\odot \gamma)\cdot \|e_0\|_{\mathrm{med}} e^{\alpha}$ Differentiated analytically through all $30$ layers of \texttt{SmolLM2-135M}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Real Pretrained LLM Benchmark} & \textbf{Top-1} & \textbf{Top-5/10} \\
+\midrule
+3-LLM Bridge 2-Hop (\texttt{Qwen}$\to$\texttt{GPT2}$\to$\texttt{Smol}) & $\mathbf{99.75\%}$ & $\mathbf{100.0\%}$ \\
+Linear Procrustes 2-Hop Baseline & $2.25\%$ & $7.50\%$ \\
+\midrule
+30L \texttt{SmolLM2} Raw \texttt{COCONUT} (Unseen) & $50.00\%$ & $66.67\%$ \\
+30L \texttt{SmolLM2} Backprop Adapter (\texttt{v4.0}) & $\mathbf{75.00\%}$ & $\mathbf{91.67\%}$ \\
+\midrule
+1-Slot \texttt{Qwen2.5}$\to$30L \texttt{SmolLM2} (Unit Proc.) & $8.33\%$ & $8.33\%$ \\
+1-Slot \texttt{Qwen2.5}$\to$30L \texttt{SmolLM2} (Ours) & $\mathbf{33.33\%}$ & $\mathbf{75.00\%}$ \\
+\midrule
+$K=3$ Multi-Slot 3-LLM Bus (Unit Proc.) & $0.00\%$ & $6.25\%$ \\
+$K=3$ Multi-Slot 3-LLM Bus (\texttt{v6.0}, Ours) & $\mathbf{31.25\%}$ & $\mathbf{68.75\%}$ \\
+\bottomrule
+\end{tabular}
+\caption{Zero-leak unseen test evaluation across four published \texttt{.safetensors} checkpoints.}
+\end{table}
+
+\section{Holographic MERA $16\times$ Context Compression}
+Pairing continuous thought buses with $4$-level Givens+Haar isometric MERA networks compresses $64$-slot boundary windows into $4$ bulk IR vectors ($16.00\times$ compression, $8\times 10^{-16}$ boundary reconstruction error) framed inside $52$-byte authenticated \texttt{NTP/2} packets ($4.8\,\mu\mathrm{s}$ round-trip).
+
+\end{document}
