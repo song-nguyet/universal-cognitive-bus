@@ -61,6 +61,7 @@ jobs:
           name: Three_Conference_Track_PDFs_v6.0
           path: Track_*.pdf
       - name: Attach All 3 Conference PDFs & WASM to Release
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

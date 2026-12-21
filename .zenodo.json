@@ -1,8 +1,23 @@
 {
   "title": "Universal Holographic Cognitive Bus v1.0.0: Multi-Slot 3-LLM Continuous Reasoning, Grothendieck Topos Memory, Split Privacy & Three Conference Papers",
   "upload_type": "software",
+  "description": "<p>Universal-Cognitive-Bus v1.0.0: K=3 multi-slot 3-LLM continuous latent bus (GPT-2 + Qwen2.5-0.5B to 30L SmolLM2-135M), gauge-invariant MERA and Grothendieck topos memory, 30-layer split privacy, and three compiled conference-track papers. Empirical evidence for claim C15 (one training run, 16 unseen tasks); external independent reproductions: 0 as of 2026-12-21. Formal-model components are not empirical neuralese evidence.</p>",
   "license": "MIT",
   "version": "1.0.0",
   "publication_date": "2026-12-16",
-  "creators": [{"name": "Song Nguyệt"}]
+  "creators": [
+    {
+      "name": "Song Nguyệt",
+      "affiliation": "Independent Post-Language AI Research"
+    }
+  ],
+  "keywords": [
+    "neuralese",
+    "post-language-ai",
+    "multi-slot-latent-bus",
+    "grothendieck-topos",
+    "mera",
+    "split-privacy",
+    "safetensors"
+  ]
 }
