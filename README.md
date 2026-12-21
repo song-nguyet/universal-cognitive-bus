@@ -1,5 +1,7 @@
 # `universal-cognitive-bus` (`v1.0.0`) — Culminating 13th Repository of the `@song-nguyet` Post-Language AI Ecosystem
 
+> **Zenodo DOI:** [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
+
 > **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is empirical evidence for **C15** — one training run, 16 unseen tasks.
 
 🌐 **Live 3D Cognitive Bus Studio (LLVM `wasm32` SIMD128):** **[https://song-nguyet.github.io/universal-cognitive-bus/](https://song-nguyet.github.io/universal-cognitive-bus/)**
