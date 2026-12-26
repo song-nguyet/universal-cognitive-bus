@@ -37,12 +37,12 @@ SmolLM2 Lattice-QIM Bit Acc & $100.00\%$ & $\mathbf{50.68\%}$ (Random) \\
 Bell--CHSH Non-Local Witness & $2.8284 > 2$ & $\mathbf{1.4142 \le 2.0}$ \\
 Task Correlation $\langle Z\otimes Z\rangle$ & $100.00\%$ & $\mathbf{100.0000\%}$ \\
 Kadanoff--Wilson 5-Oct RG UV & $100.0\%$ UV & $\mathbf{0.0079\%}$ ($-99.992\%$) \\
-Keyed $O(r)$ Split Token Inversion & $100.00\%$ Leak & $\mathbf{4.69\%}$ ($O(r)$ Keyed) \\
-30L \texttt{SmolLM2} Prefix-Redacted Split ($L_{26}$) & $100.0\%$ Leak ($68.8\%$ Top-1) & $\mathbf{0.0\%}$ Slot Leak ($\mathbf{68.8\%}$ Top-1) \\
+Synthetic 64$\times$64 Keyed Split Fixture & $100.00\%$ Leak & $\mathbf{4.69\%}$ ($O(r)$ Keyed) \\
+30L \texttt{SmolLM2} Prefix-Redacted Split ($L_{26}$) & $81.25\%$ Leak$^*$ ($68.8\%$ Top-1) & $\mathbf{0.0\%}$ Direct-Slot$^*$ ($\mathbf{68.8\%}$ Top-1) \\
 \texttt{NTP/2} Frame Latency / Size & $256\;\mathrm{B}$ Raw & $\mathbf{52\;\mathrm{B}}$ ($4.80\;\mu\mathrm{s}$) \\
 \bottomrule
 \end{tabular}
-\caption{Empirical security certifications across \texttt{neuralese-sdk v4.0} and \texttt{universal-cognitive-bus v1.0}.}
+\caption{Security probe results across \texttt{neuralese-sdk v4.0} and \texttt{universal-cognitive-bus v1.0}. $^*$Isolated author reruns measured $81.25\%$ raw direct-slot inversion; the original artifact recorded $100.0\%$ without input hashes, so the raw baseline remains unresolved. Post-redaction directly zeroes the tested subject slot, so $0.0\%$ is a direct-slot construction result, not a general privacy guarantee.}
 \end{table}
 
 \end{document}

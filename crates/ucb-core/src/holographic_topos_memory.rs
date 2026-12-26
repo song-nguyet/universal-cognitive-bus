@@ -16,7 +16,10 @@ pub struct CognitiveBusReport {
     pub total_candidate_thoughts: usize,
     pub committed_sheafified_memories: usize,
     pub rejected_unverified_rumors: usize,
-    pub mera_bulk_compression_x: f64,
+    pub mera_bulk_ir_ratio_x: f64,
+    pub mera_detail_scalars_stored: usize,
+    pub mera_total_coefficients_stored: usize,
+    pub mera_storage_compression_x: f64,
     pub max_holographic_recall_error: f64,
     pub max_so3_gauge_rotation_drift: f64,
     pub associative_bulk_top1_recall_pct: f64,
@@ -84,14 +87,17 @@ pub fn rotate_local_so3_gauge(v: &[f64; 64], alpha: f64, beta: f64) -> [f64; 64]
 pub fn gauge_invariant_casimir_4d(v: &[f64; 64]) -> [f64; 4] {
     let mut sig = [0.0_f64; 4];
     for q in 0..4 {
+        let start_blk = q * 5;
+        let end_blk = if q == 3 { 21 } else { (q + 1) * 5 };
         let mut acc = 0.0;
-        for blk in (q * 5)..((q + 1) * 5) {
+        for blk in start_blk..end_blk {
             let idx = blk * 3;
             let norm_sq = v[idx] * v[idx] + v[idx + 1] * v[idx + 1] + v[idx + 2] * v[idx + 2];
             acc += norm_sq.sqrt();
         }
         sig[q] = acc;
     }
+    sig[3] += v[63].abs();
     let nrm = sig.iter().map(|x| x * x).sum::<f64>().sqrt().max(1e-12);
     for x in &mut sig {
         *x /= nrm;
@@ -99,7 +105,10 @@ pub fn gauge_invariant_casimir_4d(v: &[f64; 64]) -> [f64; 4] {
     sig
 }
 
-/// Encodes a 64-D boundary thought into `4-D` Isometric MERA Bulk IR + detail pyramid (`16x` IR compression).
+/// Splits a 64-D boundary thought into a `4-D` isometric MERA bulk IR bottleneck plus 60 retained detail scalars.
+///
+/// The transform is a bijection over 64 coefficients; `16x` describes only the bulk-IR tensor shape ratio,
+/// not lossless storage compression.
 pub fn mera_encode_64_to_4(boundary: &[f64; 64]) -> ([f64; 4], Vec<Vec<f64>>) {
     let mut cur = boundary.to_vec();
     let mut n = 64usize;
@@ -242,7 +251,10 @@ pub fn verify_universal_cognitive_bus() -> CognitiveBusReport {
         total_candidate_thoughts: total,
         committed_sheafified_memories: bank.len(),
         rejected_unverified_rumors: rejected,
-        mera_bulk_compression_x: 16.0,
+        mera_bulk_ir_ratio_x: 16.0,
+        mera_detail_scalars_stored: bank.first().map(|e| e.detail_pyramid.iter().map(Vec::len).sum()).unwrap_or(0),
+        mera_total_coefficients_stored: 64,
+        mera_storage_compression_x: 1.0,
         max_holographic_recall_error: max_recall_err,
         max_so3_gauge_rotation_drift: max_gauge_drift,
         associative_bulk_top1_recall_pct: (hits as f64 / bank.len().max(1) as f64) * 100.0,
@@ -261,5 +273,34 @@ mod tests {
         assert!(rep.max_holographic_recall_error < 1e-14);
         assert!(rep.max_so3_gauge_rotation_drift < 1e-14);
         assert!((rep.associative_bulk_top1_recall_pct - 100.0).abs() < 1e-9);
+        assert_eq!(rep.mera_bulk_ir_ratio_x, 16.0);
+        assert_eq!(rep.mera_detail_scalars_stored, 60);
+        assert_eq!(rep.mera_total_coefficients_stored, 64);
+        assert_eq!(rep.mera_storage_compression_x, 1.0);
+    }
+
+    #[test]
+    fn test_casimir_includes_final_triplet_and_scalar() {
+        let mut triplet_only = [0.0_f64; 64];
+        triplet_only[60] = 1.0;
+        let sig_triplet = gauge_invariant_casimir_4d(&triplet_only);
+        assert!(sig_triplet[3] > 0.999);
+        assert!(sig_triplet[..3].iter().all(|x| x.abs() < 1e-12));
+
+        let mut scalar_only = [0.0_f64; 64];
+        scalar_only[63] = 1.0;
+        let sig_scalar = gauge_invariant_casimir_4d(&scalar_only);
+        assert!(sig_scalar[3] > 0.999);
+        assert!(sig_scalar[..3].iter().all(|x| x.abs() < 1e-12));
+
+        let rotated = rotate_local_so3_gauge(&triplet_only, 0.83, -0.41);
+        let sig_rotated = gauge_invariant_casimir_4d(&rotated);
+        let drift = sig_triplet
+            .iter()
+            .zip(sig_rotated.iter())
+            .map(|(a, b)| (a - b) * (a - b))
+            .sum::<f64>()
+            .sqrt();
+        assert!(drift < 1e-14);
     }
 }

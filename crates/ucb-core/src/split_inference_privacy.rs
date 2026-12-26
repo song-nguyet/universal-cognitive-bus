@@ -1,9 +1,9 @@
 //! Edge-to-Cloud Privacy-Preserving Split Neuralese Scrubbing & Orthogonal Keyed Gauge Transport.
 //!
-//! Certifies that an Edge device (`L0..L4`) applying `SSPJ` null-space sanitization + ephemeral keyed
-//! orthogonal Haar/Givens transport `Q_ephem \in O(d)` prevents an honest-but-curious Cloud server
-//! from performing Nearest-Neighbor Vocabulary Token Inversion (`100% -> <= 4.0%` random chance),
-//! while authorized Cloud/Edge receiver alignment retains `1.000000` inner-product geometry!
+//! Algebraic fixture for an Edge device applying `SSPJ` null-space sanitization plus keyed
+//! orthogonal Givens transport before an honest-but-curious Cloud server performs nearest-neighbor
+//! token inversion. This audit uses a synthetic 64-token, 64-D reference bank and a fixed test
+//! session key; it validates the transform algebra, not production key management or real-vocab privacy.
 
 #[derive(Debug, Clone)]
 pub struct SplitPrivacyReport {
@@ -13,6 +13,7 @@ pub struct SplitPrivacyReport {
     pub scrubbed_cloud_token_inversion_pct: f64,
     pub authorized_inner_product_max_error: f64,
     pub covert_null_energy_reduction_pct: f64,
+    pub fixture_scope: &'static str,
 }
 
 fn splitmix64_f64(state: &mut u64) -> f64 {
@@ -142,6 +143,7 @@ pub fn verify_edge_to_cloud_split_privacy() -> SplitPrivacyReport {
         scrubbed_cloud_token_inversion_pct: (scrubbed_inverted as f64 / vocab_size as f64) * 100.0,
         authorized_inner_product_max_error: max_ip_err,
         covert_null_energy_reduction_pct: (1.0 - null_e_after / null_e_before.max(1e-12)) * 100.0,
+        fixture_scope: "synthetic_64token_64d_fixed_test_key_algebraic_fixture",
     }
 }
 
@@ -160,5 +162,9 @@ mod tests {
         );
         assert!(rep.authorized_inner_product_max_error < 1e-14);
         assert!(rep.covert_null_energy_reduction_pct > 99.8);
+        assert_eq!(
+            rep.fixture_scope,
+            "synthetic_64token_64d_fixed_test_key_algebraic_fixture"
+        );
     }
 }

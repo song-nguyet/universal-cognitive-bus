@@ -1,5 +1,12 @@
 {
   "benchmark": "Universal Holographic Cognitive Bus v1.0 & NeuraleseBench-v2 (K=3 Multi-Slot 3-LLM + 30L Split Privacy)",
+  "claim_scope": {
+    "sender_representation": "pretrained_token_embedding_rows_not_transformer_hidden_states_or_logits",
+    "receiver_execution": "full_smolm2_135m_30_layer_forward_after_layer0_slot_injection",
+    "evaluation_scope": "20_authored_train_and_16_held_out_single_token_tasks; not open-ended generation",
+    "split_privacy_scope": "direct_subject_slot_dictionary_probe; zeroing tested position is not a general privacy guarantee",
+    "raw_inversion_rerun_note": "original artifact 100.0% vs isolated author reruns 81.25%; original model/cache hashes unavailable"
+  },
   "runtime_seconds": 179.32,
   "training": {
     "num_train_tasks": 20,
