@@ -1,5 +1,8 @@
 # `universal-cognitive-bus` (`v1.0.0`) — Culminating 13th Repository of the `@song-nguyet` Post-Language AI Ecosystem
 
+> 📖 **[Universal Cognitive Bus Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/universal-cognitive-bus-explained.html)** ([mirror in this repo's Pages](https://song-nguyet.github.io/universal-cognitive-bus/explained.html))
+
+
 > **Zenodo DOI:** [`10.5281/zenodo.25468318`](https://doi.org/10.5281/zenodo.25468318) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
 
 > **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-24). The original C15 artifact records one training run on 16 unseen tasks; two isolated author reruns are documented in [rerun A](artifacts/neuralesebench_v2_telemetry_rerun_20261224_a.json) and [rerun B](artifacts/neuralesebench_v2_telemetry_rerun_20261224_b.json).
