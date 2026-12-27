@@ -3,10 +3,11 @@ Universal Holographic Cognitive Bus (`v1.0.0`) & `NeuraleseBench-v2` Real 3-LLM 
 
 Part A — Multi-Slot (`K=3` Continuous Thought Slots) 3-LLM Compositional Cognitive Bus
          (`multi_slot_3llm_cognitive_bus_v6.safetensors`):
-  - Agent A (`openai-community/gpt2`, `768-D` F32) transmits 2 continuous relational exemplar vectors
-    `(Slot 1: g_src, Slot 2: g_dst)` across `SSPJ`.
-  - Agent B (`Qwen/Qwen2.5-0.5B`, `896-D` BF16) transmits 1 continuous query subject vector
-    `(Slot 3: q_subj)` across `SSPJ`.
+  - Agent A contributes 2 token-embedding rows from `openai-community/gpt2` (`768-D` F32,
+    `model.embed_tokens`-style static lookup) as relational exemplar slots `(Slot 1: g_src, Slot 2: g_dst)`.
+  - Agent B contributes 1 token-embedding row from `Qwen/Qwen2.5-0.5B` (`896-D` BF16) as query
+    subject slot `(Slot 3: q_subj)`. Neither sender runs its Transformer; these are pretrained token
+    embeddings, not hidden states or logits.
   - Agent C (`HuggingFaceTB/SmolLM2-135M`, ALL 30 Transformer layers `L0..L29` BF16) receives ONLY
     the domain-agnostic skeleton `"Analogy:" + [Slot1_GPT2] + " is to" + [Slot2_GPT2] + ", and" + [Slot3_Qwen] + " is to"`
     (ZERO domain clue text and ZERO query subject text on the wire!) and deduces the unseen target token!
@@ -14,9 +15,11 @@ Part A — Multi-Slot (`K=3` Continuous Thought Slots) 3-LLM Compositional Cogni
     both cross-family slot adapters simultaneously; evaluated on `16` strictly held-out UNSEEN
     `NeuraleseBench-v2` tasks across 6 reasoning domains!
 
-Part B — Real 30-Layer `SmolLM2-135M` Edge-to-Cloud Split Inference Privacy (`Edge L0..L4 -> Cloud L5..L29`):
-  - Measures white-box Curious Cloud Token-Inversion Attack accuracy on `h_L4` vs. downstream `L29`
-    reasoning utility before and after Edge `SSPJ + Calibrated Differential-Privacy Scrubbing`.
+Part B — Real 30-Layer `SmolLM2-135M` Prefix-Redacted Split Inference Probe
+(`Edge L0..L25 -> zero private prefix slots -> Cloud L26..L29`):
+  - Measures a direct-slot white-box token-inversion probe before and after zeroing the tested
+    subject slot, plus downstream Top-1/Top-5 utility. Zeroing the tested position is an explicit
+    probe intervention, not a general privacy guarantee.
 """
 
 from __future__ import annotations
@@ -26,12 +29,19 @@ import math
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-JKO_PY = "/data/user/0/ai.antigem/files/home/projects/jko-neuralese/python"
+JKO_PY = os.environ.get("JKO_NEURALESE_PYTHON") or str(
+    Path(__file__).resolve().parents[2] / "jko-neuralese" / "python"
+)
+if not os.path.isdir(JKO_PY):
+    raise RuntimeError(
+        "Set JKO_NEURALESE_PYTHON to the jko-neuralese/python checkout before running this script."
+    )
 if JKO_PY not in sys.path:
     sys.path.insert(0, JKO_PY)
 
@@ -569,7 +579,8 @@ def main() -> None:
         tensors,
         metadata={
             "architecture": "UniversalMultiSlot3LLMCognitiveBusV6",
-            "agents": "GPT-2 (768-D, 2 Slots) + Qwen2.5-0.5B (896-D, 1 Slot) -> SmolLM2-135M (30-Layer 576-D)",
+            "agents": "GPT-2 (768-D, 2 static token-embedding slots) + Qwen2.5-0.5B (896-D, 1 static token-embedding slot) -> SmolLM2-135M (30-Layer 576-D)",
+            "slot_provenance": "sender_token_embedding_rows_not_transformer_hidden_states",
             "benchmark": "NeuraleseBench-v2 (16 Unseen Tasks across 6 Domains)",
             "unseen_top1_pct": str(ev_bus["top1_pct"]),
             "unseen_top5_pct": str(ev_bus["top5_pct"]),
@@ -581,6 +592,13 @@ def main() -> None:
 
     report = {
         "benchmark": "Universal Holographic Cognitive Bus v1.0 & NeuraleseBench-v2 (K=3 Multi-Slot 3-LLM + 30L Split Privacy)",
+        "claim_scope": {
+            "sender_representation": "pretrained_token_embedding_rows_not_transformer_hidden_states_or_logits",
+            "receiver_execution": "full_smolm2_135m_30_layer_forward_after_layer0_slot_injection",
+            "evaluation_scope": "20_authored_train_and_16_held_out_single_token_tasks; not open-ended generation",
+            "split_privacy_scope": "direct_subject_slot_dictionary_probe; zeroing tested position is not a general privacy guarantee",
+            "raw_inversion_rerun_note": "original artifact 100.0% vs isolated author reruns 81.25%; original model/cache hashes unavailable",
+        },
         "runtime_seconds": elapsed_s,
         "training": {
             "num_train_tasks": len(tr_items),

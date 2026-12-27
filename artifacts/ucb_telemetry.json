@@ -1,17 +1,21 @@
 {
   "flagship": "UNIVERSAL-COGNITIVE-BUS v1.0.0 (Culminating 13th Repository)",
-  "runtime_ms": 0.684,
+  "runtime_ms": 0.454,
   "all_invariants_certified": true,
   "holographic_topos_memory_bank": {
     "total_candidate_thoughts": 32,
     "committed_sheafified_memories": 24,
     "rejected_unverified_rumors": 8,
-    "mera_bulk_compression_x": 16.00,
+    "mera_bulk_ir_ratio_x": 16.00,
+    "mera_detail_scalars_stored": 60,
+    "mera_total_coefficients_stored": 64,
+    "mera_storage_compression_x": 1.00,
     "max_holographic_recall_error": 4.220e-15,
-    "max_so3_gauge_rotation_drift": 2.719e-16,
+    "max_so3_gauge_rotation_drift": 2.776e-16,
     "associative_bulk_top1_recall_pct": 100.00
   },
   "edge_to_cloud_split_privacy": {
+    "fixture_scope": "synthetic_64token_64d_fixed_test_key_algebraic_fixture",
     "vocab_size": 64,
     "latent_dim": 64,
     "raw_cloud_token_inversion_pct": 100.00,

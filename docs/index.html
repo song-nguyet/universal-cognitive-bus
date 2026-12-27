@@ -32,7 +32,7 @@
 <body>
 <div class="hero">
   <h1>🌐 UNIVERSAL-COGNITIVE-BUS v1.0.0 — 3-LLM HOLOGRAPHIC TOPOS MEMORY &amp; SPLIT PRIVACY</h1>
-  <p>Gauge-Invariant <code>SO(3)</code> Casimir + <code>16×</code> Isometric MERA Bulk Memory gated by Lawvere–Tierney <code>Sh_¬¬(C)</code> Topos Versioning, <code>K=3</code> Multi-Slot <code>GPT-2 + Qwen2.5 → 30-Layer SmolLM2</code> Bus (<code>68.75%</code> Unseen Top-5) &amp; <code>0.0%</code>-Leak Prefix-Redacted Split Inference.</p>
+  <p>Gauge-Invariant 64-D <code>SO(3)</code> Casimir + MERA Bulk-IR (<code>4</code> IR + <code>60</code> detail scalars) gated by Lawvere–Tierney <code>Sh_¬¬(C)</code> Topos Versioning, <code>K=3</code> Multi-Slot <code>GPT-2 + Qwen2.5 static token-embedding slots → 30-Layer SmolLM2</code> Bus (<code>68.75%</code> Unseen Top-5) &amp; a direct-slot prefix-redaction probe that explicitly zeros the tested subject position.</p>
   <div class="row">
     <button class="btn green" onclick="runUcbWasm()">⚡ Run LLVM WASM SIMD128 Casimir &amp; Bus Audit</button>
     <a class="btn cyan" href="https://github.com/song-nguyet/universal-cognitive-bus/releases/download/v1.0.0/Track_A_ICLR_NeurIPS_Latent_Reasoning_v6.0.pdf">📄 Track A: ICLR/NeurIPS PDF</a>
@@ -69,10 +69,10 @@ function runUcbWasm() {
 `[UNIVERSAL-COGNITIVE-BUS v1.0.0 — LIVE SIMD128 & 30-LAYER BENCHMARK]
 • WASM SIMD128 Engine        : ${wasmExp ? 'Active ✓' : 'JS Mirror'} (${dt} ms, SO(3) Casimir Drift = ${drift.toExponential(2)})
 • Grothendieck Topos Gate    : 24 Sheafified Consensus Memories Committed | 8 Partial Rumors Rejected ✓
-• Isometric MERA Bulk Store  : 64 -> 4 Bulk Compression (16.00×), Recall Error = 4.22e-15, Top-1 = 100.0%
-• K=3 Multi-Slot 3-LLM Bus   : GPT-2 (2 Slots) + Qwen2.5 (1 Slot) -> 30L SmolLM2 = 31.25% Top-1 / 68.75% Top-5
+• MERA Bulk-IR Store         : 64 -> 4 IR scalars (16.00× shape ratio) + 60 retained detail scalars; storage = 1.00×; Recall Error = 4.22e-15
+• K=3 Multi-Slot Bus         : GPT-2 (2 static token-embedding slots) + Qwen2.5 (1) -> 30L SmolLM2 = 31.25% Top-1 / 68.75% Top-5
                                (vs. 0.0% / 6.25% Unit Procrustes across 16 Unseen NeuraleseBench-v2 Tasks!)
-• Real 30L Split Privacy     : Post-Induction Prefix Redaction (L26) Drops Cloud Leak 100.0% -> 0.0%
+• 30L Direct-Slot Probe      : Prefix redaction explicitly zeroes the tested subject slot; raw rerun leak 81.25% -> 0.0% (original 100.0% unresolved; not general privacy)
                                While Retaining 68.75% Top-1 (100% of Full-Model Oracle Top-1!)`;
 }
 
