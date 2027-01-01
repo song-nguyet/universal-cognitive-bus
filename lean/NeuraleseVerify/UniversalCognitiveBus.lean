@@ -69,4 +69,34 @@ theorem so3_two_angle_norm_invariant (ca sa cb sb x y z : Rat)
   grind
 
 
+/-- Inner product of two transported 3-vectors is preserved by the two-angle
+`SO(3)` rotation. -/
+theorem so3_two_angle_inner_product_invariant
+    (ca sa cb sb x1 y1 z1 x2 y2 z2 : Rat)
+    (ha : ca^2 + sa^2 = 1) (hb : cb^2 + sb^2 = 1) :
+    let r1 := rotSO3 ca sa cb sb x1 y1 z1
+    let r2 := rotSO3 ca sa cb sb x2 y2 z2
+    r1.1 * r2.1 + r1.2.1 * r2.2.1 + r1.2.2 * r2.2.2 =
+      x1*x2 + y1*y2 + z1*z2 := by
+  simp only [rotSO3, Holo.rot]
+  have hz := orthogonal_inner_product_invariant cb sb y1 z1 y2 z2 hb
+  have hxy := orthogonal_inner_product_invariant ca sa x1
+    (cb*y1 - sb*z1) x2 (cb*y2 - sb*z2) ha
+  grind
+
+/-- Therefore squared Euclidean distance between two 3-vectors is invariant
+under the two-angle `SO(3)` rotation. -/
+theorem so3_two_angle_distance_invariant
+    (ca sa cb sb x1 y1 z1 x2 y2 z2 : Rat)
+    (ha : ca^2 + sa^2 = 1) (hb : cb^2 + sb^2 = 1) :
+    let r1 := rotSO3 ca sa cb sb x1 y1 z1
+    let r2 := rotSO3 ca sa cb sb x2 y2 z2
+    (r1.1 - r2.1)^2 + (r1.2.1 - r2.2.1)^2 + (r1.2.2 - r2.2.2)^2 =
+      (x1 - x2)^2 + (y1 - y2)^2 + (z1 - z2)^2 := by
+  have hi := so3_two_angle_inner_product_invariant ca sa cb sb x1 y1 z1 x2 y2 z2 ha hb
+  have hn1 := so3_two_angle_norm_invariant ca sa cb sb x1 y1 z1 ha hb
+  have hn2 := so3_two_angle_norm_invariant ca sa cb sb x2 y2 z2 ha hb
+  simp only [rotSO3] at hi hn1 hn2 ⊢
+  grind
+
 end Neuralese.UCB
