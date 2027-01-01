@@ -99,4 +99,23 @@ theorem so3_two_angle_distance_invariant
   simp only [rotSO3] at hi hn1 hn2 ⊢
   grind
 
+theorem rotVec_identity (x y z : Rat) : rotVec 1 0 x y z = (x, y, z) := by
+  simp [rotVec]; grind
+
+theorem rotVec_scale (c s t x y z : Rat) :
+    rotVec c s (t*x) (t*y) (t*z) =
+      (t * (rotVec c s x y z).1, t * (rotVec c s x y z).2.1, t * z) := by
+  simp [rotVec]; grind
+
+theorem so3_two_angle_identity (x y z : Rat) :
+    rotSO3 1 0 1 0 x y z = (x, y, z) := by
+  simp [rotSO3, Holo.rot]; grind
+
+theorem so3_two_angle_scale (ca sa cb sb t x y z : Rat) :
+    rotSO3 ca sa cb sb (t*x) (t*y) (t*z) =
+      (t * (rotSO3 ca sa cb sb x y z).1,
+       t * (rotSO3 ca sa cb sb x y z).2.1,
+       t * (rotSO3 ca sa cb sb x y z).2.2) := by
+  simp [rotSO3, Holo.rot]; grind
+
 end Neuralese.UCB
